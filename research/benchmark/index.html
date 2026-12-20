@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>디지털 재생 경로 벤치마크 · DSDPCM</title>
+<meta name="description" content="DSDPCM 디지털 오디오 제품과 공개 측정 자료">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body id="top">
+<header class="top"><div class="wrap">
+<a class="wordmark" href="../../ko/index.html">DSDPCM</a>
+<nav aria-label="주 메뉴"><a href="../../ko/index.html#brand">브랜드</a><a href="../../ko/index.html#products">제품</a><a href="../../ko/index.html#research">연구 자료</a><div class="languages"><a href="#top" lang="ko" hreflang="ko" aria-current="page">한국어</a><a href="../../en/research/benchmark.html" lang="en" hreflang="en">English</a></div></nav>
+</div></header>
+<main class="wrap report">
+
+<p><time datetime="2026-12-18">2026년 12월 18일</time> · Windows</p>
+<h1>디지털 재생 경로 벤치마크</h1>
+<p>DSDPCM Sound Engine과 HQPlayer를 동일한 44.1 kHz·32비트 정수 PCM 기준 WAV와 동일한 ASIO 출력으로 비교했습니다. Sound Device의 실제 수신 형식은 두 엔진 모두 352.8 kHz·32비트 정수 스테레오 PCM이었습니다.</p><p>Sound Engine은 OXP_ENGINE v0.4.5.2 WTA, HQPlayer 6 Desktop은 poly-sinc-gauss-xl을 사용했습니다. 표의 값은 좌우 채널에서 같았습니다.</p>
+<div class="table-scroll" tabindex="0"><table><thead><tr><th>시험</th><th>지표</th><th>DSDPCM Sound Engine</th><th>HQPlayer</th></tr></thead><tbody><tr><td>1 kHz 단일톤</td><td>THD+N</td><td>−174.02 dB</td><td>−174.02 dB</td></tr><tr><td>1 kHz 단일톤</td><td>SNR</td><td>174.51 dB</td><td>174.58 dB</td></tr><tr><td>CCIF 19 + 20 kHz</td><td>IMD3 (18 + 21 kHz)</td><td>−190.43 dBc</td><td>−190.61 dBc</td></tr><tr><td>32톤</td><td>SFDR</td><td>176.61 dB</td><td>175.43 dB</td></tr><tr><td>32톤</td><td>Residual</td><td>−167.46 dBc</td><td>−167.54 dBc</td></tr></tbody></table></div>
+<h2>별도 실재생 시험 · 2026년 11월 4일</h2><p>PCM 192 → 768 kHz 구성에서 OXP WTA의 평균 프로세스 CPU 사용량은 HQPlayer 대비 32.2% 낮았습니다. 같은 음원으로 10초씩 5회 측정했으며, 평균 사용량은 각각 0.59952코어와 0.88418코어였습니다.</p>
+<p><a href="benchmark-ko.md" download>벤치마크 기술 원문 (Markdown) ↓</a></p>
+
+</main>
+<footer class="footer"><div class="wrap"><span>DSDPCM</span><a href="#top">맨 위로 ↑</a></div></footer>
+</body>
+</html>
+

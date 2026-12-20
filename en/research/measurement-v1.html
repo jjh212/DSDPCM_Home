@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measurement Comparison v1.0 · DSDPCM</title>
+<meta name="description" content="DSDPCM digital audio products and published measurement reports">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body id="top">
+<header class="top"><div class="wrap">
+<a class="wordmark" href="../../index.html">DSDPCM</a>
+<nav aria-label="Main navigation"><a href="../../index.html#brand">Brand</a><a href="../../index.html#products">Products</a><a href="../../index.html#research">Research</a><div class="languages"><a href="../../research/measurement-v1/index.html" lang="ko" hreflang="ko">한국어</a><a href="#top" lang="en" hreflang="en" aria-current="page">English</a></div></nav>
+</div></header>
+<main class="wrap report">
+
+<p><time datetime="2026-12-20">December 20, 2026</time> · Windows · Stereo PCM</p>
+<h1>Measurement Comparison v1.0</h1>
+<p>Sound Device captured stereo PCM over ASIO exclusive, WASAPI exclusive and shared, and Windows shared. Sound Scope analyzed both channels. Sound Engine’s WTA results across three routes were within 1.112 dB of the reference WAV’s SNR and within 0.069 dB of its THD+N.</p>
+<h2 id="engine">DSDPCM Sound Engine results</h2>
+<p>OXP_ENGINE v0.4.5.2 ran as a foobar2000 DSP. Sound Device captured a 1 kHz, −20 dBFS reference tone, and Sound Scope analyzed it.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measurement condition</th>
+<th style="text-align: right;">Digital single-tone SNR</th>
+<th style="text-align: right;">THD+N</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>24-bit / 48 kHz reference WAV</td>
+<td style="text-align: right;">234.088 dB</td>
+<td style="text-align: right;">−130.036 dB</td>
+</tr>
+<tr>
+<td>ASIO exclusive</td>
+<td style="text-align: right;"><strong>234.068 dB</strong></td>
+<td style="text-align: right;"><strong>−130.041 dB</strong></td>
+</tr>
+<tr>
+<td>WASAPI exclusive</td>
+<td style="text-align: right;"><strong>232.976 dB</strong></td>
+<td style="text-align: right;"><strong>−130.105 dB</strong></td>
+</tr>
+<tr>
+<td>WASAPI shared</td>
+<td style="text-align: right;"><strong>234.076 dB</strong></td>
+<td style="text-align: right;"><strong>−130.034 dB</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The engine targeted 44.1 and 48 kHz for their respective sample-rate families. The 48 kHz source and both exclusive captures ran at 48 kHz. The WASAPI shared capture ran at 384 kHz.</p>
+<p>The selected 44.1 kHz settings row shows 16,777,217 prototype taps, a Kaiser window, a 99.7% passband target, 47% phase, FP64 coefficients, and AVX2/FMA. The internal sample-rate setting is 90.3168 MHz / 98.304 MHz for the two families.</p>
+<h2 id="capture">PCM capture</h2>
+<ol><li>Route playback to Sound Device and arm the Sound Scope receiver.</li><li>Start the reference track once the receiver is ready. Confirm the route and format from incoming packets, and confirm the selected player is the sole active source when capturing a shared route.</li><li>Inspect PCM in 100 ms blocks to locate the reference signal. Capture the specified frame count while checking packet order, frame positions, stream continuity, and format.</li><li>Stop playback and record the measurement when capture is complete.</li></ol>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Signal</th>
+<th style="text-align: right;">Capture</th>
+<th>Analysis window</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 kHz single tone</td>
+<td style="text-align: right;">30 s</td>
+<td>5–25 s, with 5 s trimmed at each end</td>
+</tr>
+<tr>
+<td>CCIF two-tone</td>
+<td style="text-align: right;">20 s</td>
+<td>5–15 s, with 5 s trimmed at each end</td>
+</tr>
+<tr>
+<td>SMPTE two-tone</td>
+<td style="text-align: right;">20 s</td>
+<td>5–15 s, with 5 s trimmed at each end</td>
+</tr>
+<tr>
+<td>Frequency sweep</td>
+<td style="text-align: right;">30 s</td>
+<td>Aligned sweep windows in captured PCM</td>
+</tr>
+</tbody>
+</table></div>
+<p>The four signals take 100 seconds of PCM capture. Sound Scope checks continuity within the fixed center windows for the single- and two-tone tests. At 48 kHz, the single-tone capture contains 1,440,000 frames and the center window contains 960,000 frames.</p>
+<h2 id="analysis">Analysis method</h2>
+<h3>Single-tone SNR, THD, and THD+N</h3>
+<p>The analyzer uses 20 seconds of PCM per channel. Captures at 384 kHz are band-limited and analyzed at 48 kHz. The 48 kHz captures are analyzed at 48 kHz, and the TIDAL exclusive capture at 44.1 kHz. Sound Scope estimates the actual fundamental near 1 kHz, fits its amplitude and phase and the DC component, and subtracts the fit. A periodic Hann window is applied to the residual. The analyzer sums unweighted power from 20 Hz to 20 kHz, separating harmonics from remaining noise.</p>
+<p>P₁ denotes fundamental power, Pₕ total harmonic power, and Pₙ noise power.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SNR</td>
+<td>10 × log₁₀(P₁ / Pₙ)</td>
+</tr>
+<tr>
+<td>THD</td>
+<td>10 × log₁₀(Pₕ / P₁)</td>
+</tr>
+<tr>
+<td>THD+N</td>
+<td>10 × log₁₀((Pₕ + Pₙ) / P₁)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The fundamental level is shown in dBFS relative to a full-scale sine wave. Noise RMS and harmonic RMS are the square roots of their respective powers.</p>
+<h3>CCIF and SMPTE</h3>
+<p>CCIF uses 19 kHz and 20 kHz, and SMPTE uses 60 Hz and 7 kHz. The center 10 seconds are split into ten contiguous 1-second blocks. A coherent rectangular-window FFT gives 1 Hz bins. Sum and difference products up to fifth order are counted within 20 Hz to 20 kHz. Bins that overlap with fundamentals or harmonics are tallied separately. IMD per channel is 10 × log₁₀(total intermodulation power / total fundamental power), summed across the ten blocks.</p>
+<h3>Sweep</h3>
+<p>For Sound Engine and HQPlayer, each of three repetitions is aligned to the bundled reference WAV. The level ratio by frequency is reported as frequency response in dB. The reference consists of three 9.75-second sweeps with 0.25-second intervals. TIDAL, Spotify, and YouTube plots show received level in dBFS RMS.</p>
+<h2 id="comparison">Measurement comparison</h2>
+<p>Pairs are shown as left / right. A single value indicates equal displayed readings for both channels. Formats and fundamental levels are from Sound Device captures.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Playback target</th>
+<th>Output route</th>
+<th>Capture format</th>
+<th>Fundamental / Level</th>
+<th style="text-align: right;">SNR (dB)</th>
+<th style="text-align: right;">THD (dB)</th>
+<th style="text-align: right;">THD+N (dB)</th>
+<th style="text-align: right;">CCIF (dB)</th>
+<th style="text-align: right;">SMPTE (dB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DSDPCM Sound Engine</td>
+<td>ASIO exclusive</td>
+<td>32-bit integer / 48 kHz</td>
+<td>1,000 Hz / −20 dBFS</td>
+<td style="text-align: right;">234.068</td>
+<td style="text-align: right;">−130.041</td>
+<td style="text-align: right;">−130.041</td>
+<td style="text-align: right;">−142.505</td>
+<td style="text-align: right;">−157.736</td>
+</tr>
+<tr>
+<td>DSDPCM Sound Engine</td>
+<td>WASAPI exclusive</td>
+<td>32-bit float / 48 kHz</td>
+<td>1,000 Hz / −20 dBFS</td>
+<td style="text-align: right;">232.976</td>
+<td style="text-align: right;">−130.105</td>
+<td style="text-align: right;">−130.105</td>
+<td style="text-align: right;">−141.697</td>
+<td style="text-align: right;">−157.936</td>
+</tr>
+<tr>
+<td>DSDPCM Sound Engine</td>
+<td>WASAPI shared</td>
+<td>32-bit integer / 384 kHz</td>
+<td>1,000 Hz / −20 dBFS</td>
+<td style="text-align: right;">234.076</td>
+<td style="text-align: right;">−130.034</td>
+<td style="text-align: right;">−130.034</td>
+<td style="text-align: right;">−142.447</td>
+<td style="text-align: right;">−157.784</td>
+</tr>
+<tr>
+<td>HQPlayer</td>
+<td>ASIO exclusive</td>
+<td>32-bit integer / 48 kHz</td>
+<td>1,000 Hz / −20 dBFS</td>
+<td style="text-align: right;">170.455 / 170.450</td>
+<td style="text-align: right;">−130.036</td>
+<td style="text-align: right;">−130.035</td>
+<td style="text-align: right;">−142.516</td>
+<td style="text-align: right;">−157.745 / −157.743</td>
+</tr>
+<tr>
+<td>HQPlayer</td>
+<td>WASAPI exclusive</td>
+<td>24-bit integer / 48 kHz</td>
+<td>1,000 Hz / −20 dBFS</td>
+<td style="text-align: right;">122.295 / 122.278</td>
+<td style="text-align: right;">−130.020 / −130.067</td>
+<td style="text-align: right;">−121.617 / −121.610</td>
+<td style="text-align: right;">−142.522 / −142.534</td>
+<td style="text-align: right;">−157.121 / −156.929</td>
+</tr>
+<tr>
+<td>TIDAL</td>
+<td>WASAPI exclusive</td>
+<td>24-bit integer / 44.1 kHz</td>
+<td>1,000 Hz / −3 dBFS</td>
+<td style="text-align: right;">137.200 / 137.193</td>
+<td style="text-align: right;">−167.349 / −166.908</td>
+<td style="text-align: right;">−137.195 / −137.189</td>
+<td style="text-align: right;">−110.924</td>
+<td style="text-align: right;">−167.879 / −168.857</td>
+</tr>
+<tr>
+<td>TIDAL</td>
+<td>WASAPI shared</td>
+<td>32-bit integer / 384 kHz</td>
+<td>1,000 Hz / −3 dBFS</td>
+<td style="text-align: right;">128.994 / 128.986</td>
+<td style="text-align: right;">−147.814 / −147.769</td>
+<td style="text-align: right;">−128.938 / −128.929</td>
+<td style="text-align: right;">Unmeasured</td>
+<td style="text-align: right;">−155.867 / −155.776</td>
+</tr>
+<tr>
+<td>TIDAL</td>
+<td>Windows shared</td>
+<td>32-bit integer / 384 kHz</td>
+<td>1,000 Hz / −3 dBFS</td>
+<td style="text-align: right;">128.994 / 128.986</td>
+<td style="text-align: right;">−147.814 / −147.769</td>
+<td style="text-align: right;">−128.938 / −128.929</td>
+<td style="text-align: right;">−74.621</td>
+<td style="text-align: right;">−155.867 / −155.776</td>
+</tr>
+<tr>
+<td>Spotify</td>
+<td>Windows shared</td>
+<td>32-bit integer / 384 kHz</td>
+<td>999.974 Hz / −13.934 dBFS</td>
+<td style="text-align: right;">42.419 / 42.418</td>
+<td style="text-align: right;">−123.194 / −123.323</td>
+<td style="text-align: right;">−42.419 / −42.418</td>
+<td style="text-align: right;">−105.134</td>
+<td style="text-align: right;">−66.128</td>
+</tr>
+<tr>
+<td>YouTube</td>
+<td>Windows shared</td>
+<td>32-bit integer / 384 kHz</td>
+<td>1,000 Hz / −32.032 dBFS</td>
+<td style="text-align: right;">44.499</td>
+<td style="text-align: right;">−86.215</td>
+<td style="text-align: right;">−44.499</td>
+<td style="text-align: right;">−80.988</td>
+<td style="text-align: right;">−101.251</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Windows mixer displayed 32-bit float at 384 kHz for the shared paths.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Playback target</th>
+<th>Configured single-tone reference</th>
+<th style="text-align: right;">Nominal peak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DSDPCM Sound Engine, HQPlayer</td>
+<td>Scope bundled WAV · 24-bit / 48 kHz</td>
+<td style="text-align: right;">−20 dBFS</td>
+</tr>
+<tr>
+<td>TIDAL</td>
+<td>Cameron Oatley · <em>Audio Test Signals</em> track 3 · 24-bit / 44.1 kHz listed format</td>
+<td style="text-align: right;">−3 dBFS</td>
+</tr>
+<tr>
+<td>Spotify</td>
+<td>Scope’s configured 1 kHz test track · 63 s</td>
+<td style="text-align: right;">−20 dBFS</td>
+</tr>
+<tr>
+<td>YouTube</td>
+<td><em>Sound Scope 1 kHz Sine</em> · 40 s</td>
+<td style="text-align: right;">−20 dBFS</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="screens">Measurement screenshots</h2>
+<h3>DSDPCM Sound Engine</h3><figure><figcaption>OXP_ENGINE v0.4.5.2 WTA settings</figcaption><a href="../../research/measurement-v1/images/engine-settings.png"><img src="../../research/measurement-v1/images/engine-settings.png" alt="OXP_ENGINE v0.4.5.2 WTA settings" loading="lazy" width="1720" height="1440"></a></figure><figure><figcaption>ASIO exclusive · 22:53:36</figcaption><a href="../../research/measurement-v1/images/engine-asio-exclusive.png"><img src="../../research/measurement-v1/images/engine-asio-exclusive.png" alt="ASIO exclusive · 22:53:36" loading="lazy" width="1720" height="1440"></a></figure><figure><figcaption>WASAPI exclusive · 22:57:14</figcaption><a href="../../research/measurement-v1/images/engine-wasapi-exclusive.png"><img src="../../research/measurement-v1/images/engine-wasapi-exclusive.png" alt="WASAPI exclusive · 22:57:14" loading="lazy" width="1720" height="1440"></a></figure><figure><figcaption>WASAPI shared · 23:00:35</figcaption><a href="../../research/measurement-v1/images/engine-wasapi-shared.png"><img src="../../research/measurement-v1/images/engine-wasapi-shared.png" alt="WASAPI shared · 23:00:35" loading="lazy" width="1720" height="1440"></a></figure><h3>HQPlayer</h3><figure><figcaption>ASIO exclusive · 22:43:06</figcaption><a href="../../research/measurement-v1/images/hqplayer-asio-exclusive.png"><img src="../../research/measurement-v1/images/hqplayer-asio-exclusive.png" alt="ASIO exclusive · 22:43:06" loading="lazy" width="1720" height="1440"></a></figure><figure><figcaption>WASAPI exclusive · 22:46:49</figcaption><a href="../../research/measurement-v1/images/hqplayer-wasapi-exclusive.png"><img src="../../research/measurement-v1/images/hqplayer-wasapi-exclusive.png" alt="WASAPI exclusive · 22:46:49" loading="lazy" width="1720" height="1440"></a></figure><h3>TIDAL</h3><figure><figcaption>WASAPI exclusive · 22:23:42</figcaption><a href="../../research/measurement-v1/images/tidal-wasapi-exclusive.png"><img src="../../research/measurement-v1/images/tidal-wasapi-exclusive.png" alt="WASAPI exclusive · 22:23:42" loading="lazy" width="1720" height="1440"></a></figure><figure><figcaption>WASAPI shared · 22:27:53</figcaption><a href="../../research/measurement-v1/images/tidal-wasapi-shared.png"><img src="../../research/measurement-v1/images/tidal-wasapi-shared.png" alt="WASAPI shared · 22:27:53" loading="lazy" width="1720" height="1440"></a></figure><figure><figcaption>Windows shared · 22:31:32</figcaption><a href="../../research/measurement-v1/images/tidal-windows-shared.png"><img src="../../research/measurement-v1/images/tidal-windows-shared.png" alt="Windows shared · 22:31:32" loading="lazy" width="1720" height="1440"></a></figure><h3>Spotify</h3><figure><figcaption>Windows shared · 22:35:44</figcaption><a href="../../research/measurement-v1/images/spotify-windows-shared.png"><img src="../../research/measurement-v1/images/spotify-windows-shared.png" alt="Windows shared · 22:35:44" loading="lazy" width="1720" height="1440"></a></figure><h3>YouTube</h3><figure><figcaption>Windows shared · 22:39:26</figcaption><a href="../../research/measurement-v1/images/youtube-windows-shared.png"><img src="../../research/measurement-v1/images/youtube-windows-shared.png" alt="Windows shared · 22:39:26" loading="lazy" width="1720" height="1440"></a></figure>
+
+</main>
+<footer class="footer"><div class="wrap"><span>DSDPCM</span><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>
+

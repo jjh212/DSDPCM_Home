@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Playback Benchmark · DSDPCM</title>
+<meta name="description" content="DSDPCM digital audio products and published measurement reports">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body id="top">
+<header class="top"><div class="wrap">
+<a class="wordmark" href="../../index.html">DSDPCM</a>
+<nav aria-label="Main navigation"><a href="../../index.html#brand">Brand</a><a href="../../index.html#products">Products</a><a href="../../index.html#research">Research</a><div class="languages"><a href="../../research/benchmark/index.html" lang="ko" hreflang="ko">한국어</a><a href="#top" lang="en" hreflang="en" aria-current="page">English</a></div></nav>
+</div></header>
+<main class="wrap report">
+
+<p><time datetime="2026-12-18">December 18, 2026</time> · Windows</p>
+<h1>Digital Playback Benchmark</h1>
+<p>DSDPCM Sound Engine and HQPlayer played the same 44.1 kHz, 32-bit integer PCM reference WAV through the same ASIO route. Sound Device captured stereo PCM at 352.8 kHz and 32-bit integer for both engines.</p><p>Sound Engine used OXP_ENGINE v0.4.5.2 WTA. HQPlayer 6 Desktop used poly-sinc-gauss-xl. The values shown were equal for the left and right channels.</p>
+<div class="table-scroll" tabindex="0"><table><thead><tr><th>Test</th><th>Metric</th><th>DSDPCM Sound Engine</th><th>HQPlayer</th></tr></thead><tbody><tr><td>1 kHz single tone</td><td>THD+N</td><td>−174.02 dB</td><td>−174.02 dB</td></tr><tr><td>1 kHz single tone</td><td>SNR</td><td>174.51 dB</td><td>174.58 dB</td></tr><tr><td>CCIF 19 + 20 kHz</td><td>IMD3 (18 + 21 kHz)</td><td>−190.43 dBc</td><td>−190.61 dBc</td></tr><tr><td>32-tone</td><td>SFDR</td><td>176.61 dB</td><td>175.43 dB</td></tr><tr><td>32-tone</td><td>Residual</td><td>−167.46 dBc</td><td>−167.54 dBc</td></tr></tbody></table></div>
+<h2>Separate playback test · November 4, 2026</h2><p>In a separate PCM 192 → 768 kHz test, OXP WTA averaged 32.2% lower process CPU use than HQPlayer. Five 10-second runs with the same audio gave averages of 0.59952 and 0.88418 logical-core equivalents, respectively.</p>
+<p><a href="../../research/benchmark/benchmark-ko.md" download>Full benchmark notes (Korean · Markdown) ↓</a></p>
+
+</main>
+<footer class="footer"><div class="wrap"><span>DSDPCM</span><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>
+
